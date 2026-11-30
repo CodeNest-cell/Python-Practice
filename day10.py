@@ -487,3 +487,281 @@ top_3 = sorted(
 )[:3]
 
 print(top_3)
+
+# Day 10 - Test 5
+
+transactions = [
+    {"dept": "IT", "type": "income", "amount": 12000},
+    {"dept": "HR", "type": "expense", "amount": 3000},
+    {"dept": "IT", "type": "expense", "amount": 5000},
+    {"dept": "Finance", "type": "income", "amount": 15000},
+    {"dept": "HR", "type": "income", "amount": 8000},
+    {"dept": "IT", "type": "income", "amount": 6000},
+    {"dept": "Finance", "type": "expense", "amount": 4000}
+]
+
+# 1. Calculate total income and total expense for each department.
+# 2. Calculate the net profit for each department (income - expense).
+# 3. Sort departments by net profit in descending order.
+# 4. Display the top 2 departments.
+
+departments = {}
+
+for transaction in transactions:
+    dept = transaction["dept"]
+    if dept not in departments:
+        departments[dept] = {
+            "income": 0,
+            "expense": 0,
+            "profit": 0
+        }
+    if transaction["type"] == "income":
+        departments[dept]["income"] += transaction["amount"]
+    if transaction["type"] == "expense":
+        departments[dept]["expense"] += transaction["amount"]
+    departments[dept]["profit"] = departments[dept]["income"] - departments[dept]["expense"]
+
+top_2 = sorted(
+    departments,
+    key=lambda x: departments[x]["profit"],
+    reverse=True
+)[:2]
+
+print(top_2)
+
+# Day 10 - Test 6
+
+products = [
+    {"name": "A", "category": "Electronics", "revenue": 50000, "cost": 30000},
+    {"name": "B", "category": "Furniture", "revenue": 40000, "cost": 25000},
+    {"name": "C", "category": "Electronics", "revenue": 80000, "cost": 50000},
+    {"name": "D", "category": "Furniture", "revenue": 60000, "cost": 30000},
+    {"name": "E", "category": "Electronics", "revenue": 30000, "cost": 10000},
+    {"name": "F", "category": "Furniture", "revenue": 70000, "cost": 40000}
+]
+
+# Calculate total revenue and total profit for each category.
+# Calculate the profit margin for each category.
+# Sort categories by profit margin in descending order.
+# Display all categories with a profit margin of at least 40%.
+# Formula: profit margin = total profit / total revenue * 100
+
+categories = {}
+for product in products:
+    category = product["category"]
+    if category not in categories:
+        categories[category] = {
+            "revenue": 0,
+            "cost": 0,
+            "profit": 0,
+            "margin": 0
+        }
+    categories[category]["revenue"] += product["revenue"]
+    categories[category]["cost"] += product["cost"]
+    categories[category]["profit"] = categories[category]["revenue"] - categories[category]["cost"]
+    categories[category]["margin"] = categories[category]["profit"]/categories[category]["revenue"] * 100
+
+high_margin = {}
+for category in categories:
+    if categories[category]["margin"] >= 40:
+        category = category
+        if category not in high_margin:
+            high_margin[category] = categories[category]["margin"]
+
+
+categories_sorted = sorted(
+    high_margin,
+    key=high_margin.get,
+    reverse=True
+)
+
+print(categories_sorted)
+
+# Day 10 - Test 7
+
+employees = [
+    {"name": "John", "dept": "IT", "salary": 80000},
+    {"name": "Sarah", "dept": "HR", "salary": 70000},
+    {"name": "Michael", "dept": "IT", "salary": 95000},
+    {"name": "Emma", "dept": "HR", "salary": 85000},
+    {"name": "David", "dept": "IT", "salary": 75000},
+    {"name": "Lisa", "dept": "Finance", "salary": 90000},
+    {"name": "James", "dept": "Finance", "salary": 100000}
+]
+
+# Calculate the average salary for each department.
+# Select departments with an average salary of at least 85,000.
+# Sort the selected departments by average salary in descending order.
+# Display the top 2 departments.
+
+departments = {}
+for employee in employees:
+    dept = employee["dept"]
+    if dept not in departments:
+        departments[dept] = {
+            "salary": 0,
+            "count": 0,
+            "average_salary": 0
+        }
+    departments[dept]["salary"] += employee["salary"]
+    departments[dept]["count"] += 1
+    departments[dept]["average_salary"] = departments[dept]["salary"] / departments[dept]["count"]
+
+high_salary = {}
+for department in departments:
+    if departments[department]["average_salary"] >= 85000:
+        high_salary[department] = departments[department]["average_salary"]
+
+top_2 = sorted(
+    high_salary,
+    key=high_salary.get,
+    reverse=True
+)[:2]
+
+print(top_2)
+
+# Day 10 - Test 8
+
+sales = [
+    {"store": "A", "revenue": 50000},
+    {"store": "B", "revenue": 80000},
+    {"store": "A", "revenue": 30000},
+    {"store": "C", "revenue": 90000},
+    {"store": "B", "revenue": 20000},
+    {"store": "C", "revenue": 40000},
+    {"store": "A", "revenue": 20000}
+]
+
+# 1. Calculate total revenue for each store.
+# 2. Calculate each store's percentage contribution to total revenue.
+# 3. Sort stores by total revenue in descending order.
+# 4. Display the top 2 stores and their percentage contributions.
+
+stores = {}
+# {'A': 100000, 'B': 100000, 'C': 130000}
+for sale in sales:
+    store = sale["store"]
+    total_rev = 0
+    if store not in stores:
+        stores[store] = 0
+    stores[store] += sale["revenue"]
+
+total_rev = 0
+# 330000
+for store in stores:
+    total_rev += stores[store]
+
+contribution = {}
+# {'A': {'rev': 100000, 'contribution': 30.303030303030305}, 'B': {'rev': 100000, 'contribution': 30.303030303030305}, 'C': {'rev': 130000, 'contribution': 39.39393939393939}}
+for sale in sales:
+    store = sale["store"]
+    if store not in contribution:
+        contribution[store] = {
+            "rev": 0,
+            "contribution": 0
+        }
+    contribution[store]["rev"] += sale["revenue"]
+    contribution[store]["contribution"] = contribution[store]["rev"] / total_rev * 100
+
+top_2 = sorted(
+    contribution,
+    key=lambda x: contribution[x]["rev"],
+    reverse=True
+)[:2]
+
+result = {}
+for store in top_2:
+    result[store] = contribution[store]["contribution"]
+print(result)
+
+# Day 10 - Test 9
+
+departments = [
+    {"dept": "IT", "revenue": 100000, "cost": 60000},
+    {"dept": "HR", "revenue": 50000, "cost": 30000},
+    {"dept": "IT", "revenue": 80000, "cost": 40000},
+    {"dept": "Finance", "revenue": 120000, "cost": 70000},
+    {"dept": "HR", "revenue": 70000, "cost": 50000},
+    {"dept": "Finance", "revenue": 60000, "cost": 30000}
+]
+
+# 1. Calculate total revenue and total cost for each department.
+# 2. Calculate total profit for each department.
+# 3. Calculate profit margin for each department.
+# profit margin = profit/rev * 100
+# 4. Sort departments by profit margin in descending order.
+# 5. Display all departments with a profit margin of at least 35%.
+
+result = {}
+# {'IT': {'rev': 180000, 'cost': 100000, 'profit': 80000, 'margin': 44.44444444444444}, 'HR': {'rev': 120000, 'cost': 80000, 'profit': 40000, 'margin': 33.33333333333333}, 'Finance': {'rev': 180000, 'cost': 100000, 'profit': 80000, 'margin': 44.44444444444444}}
+for department in departments:
+    dept = department["dept"]
+    if dept not in result:
+        result[dept] = {
+            "rev": 0,
+            "cost": 0,
+            "profit": 0,
+            "margin": 0
+        }
+    result[dept]["rev"] += department["revenue"]
+    result[dept]["cost"] += department["cost"]
+    result[dept]["profit"] = result[dept]["rev"] - result[dept]["cost"]
+    result[dept]["margin"] = result[dept]["profit"]/result[dept]["rev"] * 100
+
+high_margin = {}
+for department in result:
+    if result[department]["margin"] >= 35:
+        dept = department
+        if dept not in high_margin:
+            high_margin[dept] = result[department]["margin"]
+
+sorted_departments = sorted(
+    high_margin,
+    key=high_margin.get,
+    reverse=True
+)
+
+print(sorted_departments)
+
+# Day 10 - Test 10
+
+stores = [
+    {"name": "A", "revenue": 100000, "cost": 60000, "transactions": 200},
+    {"name": "B", "revenue": 80000, "cost": 40000, "transactions": 100},
+    {"name": "C", "revenue": 120000, "cost": 90000, "transactions": 300},
+    {"name": "D", "revenue": 90000, "cost": 45000, "transactions": 150},
+    {"name": "E", "revenue": 70000, "cost": 35000, "transactions": 100}
+]
+
+# Calculate profit for each store.
+# Calculate average transaction value (revenue / transactions).
+# Select stores with profit of at least 35,000.
+# Sort by average transaction value in descending order.
+# If average transaction values are equal, sort by profit in descending order.
+# Display the top 3 stores.
+
+result = {}
+for store in stores:
+    dept = store["name"]
+    if dept not in result:
+        result[dept] = {
+            "profit": 0,
+            "average_transaction": 0
+        }
+    result[dept]["profit"] = store["revenue"] - store["cost"]
+    result[dept]["average_transaction"] = store["revenue"] / store["transactions"]
+
+high_profit = []
+for dept in result:
+    if result[dept]["profit"] >= 35000:
+        high_profit.append(dept)
+
+top_3 = sorted(
+    high_profit,
+    key=lambda x: (
+        result[x]["average_transaction"],
+        result[x]["profit"]
+    ),
+    reverse=True
+)[:3]
+print(top_3)
