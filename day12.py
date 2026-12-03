@@ -201,3 +201,210 @@ def calculate_profit(product):
     return profit
 
 print(calculate_profit(products[1]))
+
+# Day 12 - Test 2
+
+sales = [
+    {"store": "Sydney", "amount": 12000},
+    {"store": "Melbourne", "amount": 15000},
+    {"store": "Canberra", "amount": 8000},
+    {"store": "Brisbane", "amount": 10000}
+]
+
+# Create a function called calculate_total_sales() that:
+# 1. Accepts a list of sales dictionaries.
+# 2. Calculates the total sales amount.
+# 3. Returns the total.
+
+# Expected output:
+# 45000
+
+def calculate_total_sales(sale):
+    total_sales = 0
+    for sale in sales:
+        total_sales += sale["amount"]
+    return total_sales
+
+print(calculate_total_sales(sales))
+
+# Day 12 - Test 3
+
+# Create a function called analyze_employee() that:
+# 1. Accepts one employee dictionary.
+# 2. Calculates salary + bonus.
+# 3. Returns a dictionary containing "total_pay" and "bonus_percentage".
+
+employee = {
+    "name": "John",
+    "salary": 60000,
+    "bonus": 6000
+}
+
+# Expected output:
+# {
+#     "total_pay": 66000,
+#     "bonus_percentage": 9.09
+# }
+
+def analyze_employee(employee):
+    total_pay = employee["salary"] + employee["bonus"]
+    bonus_percentage = employee["bonus"] / total_pay * 100
+    result = {
+        "total_pay": total_pay,
+        "bonus_percentage": round(bonus_percentage, 2)
+    }
+    return result
+
+print(analyze_employee(employee))
+
+# Day 12 - Test 4
+
+# Create a function called calculate_average() that:
+# 1. Accepts a list of student dictionaries.
+# 2. Calculates the average score.
+# 3. Returns the average.
+
+students = [
+    {"name": "John", "score": 80},
+    {"name": "Sarah", "score": 90},
+    {"name": "Mike", "score": 70},
+    {"name": "Emma", "score": 100}
+]
+
+# Expected output:
+# 85.0
+
+def calculate_average(student):
+    total = 0
+    count = 0
+    for student in students:
+        total += student["score"]
+        count += 1
+    average = total / count
+    return average
+
+print(calculate_average(students))
+
+# Day 12 - Test 5
+
+# Create a function called filter_high_performers() that:
+# 1. Accepts a list of employee dictionaries.
+# 2. Finds employees whose salary is greater than or equal to 70000.
+# 3. Stores their dictionaries in a new list.
+# 4. Returns the new list.
+
+employees = [
+    {"name": "John", "salary": 60000},
+    {"name": "Sarah", "salary": 75000},
+    {"name": "Mike", "salary": 80000},
+    {"name": "Emma", "salary": 65000}
+]
+
+# Expected output:
+# [{'name': 'Sarah', 'salary': 75000},
+#  {'name': 'Mike', 'salary': 80000}]
+
+def filter_high_performers(employee):
+    result = []
+    for employee in employees:
+        if employee["salary"] >= 70000:
+            result.append(employee)
+    return result
+
+print(filter_high_performers(employees))
+
+# Day 12 - Test 6
+
+# Create a function called calculate_profit() that:
+# 1. Accepts one product dictionary.
+# 2. Returns revenue minus cost.
+# Then:
+# 3. Sort products by profit in descending order.
+# 4. Print the top 2 products and their profits.
+
+products = [
+    {"name": "Laptop", "revenue": 50000, "cost": 30000},
+    {"name": "Phone", "revenue": 80000, "cost": 50000},
+    {"name": "Tablet", "revenue": 30000, "cost": 10000},
+    {"name": "Monitor", "revenue": 40000, "cost": 15000}
+]
+
+# Expected output:
+# Monitor 25000
+# Phone 30000
+
+def calculate_profit(product):
+    return product["revenue"] - product["cost"]
+
+result = sorted(
+    products,
+    key=lambda product: calculate_profit(product),
+    reverse=True
+)[:2]
+
+for product in result:
+    print(product["name"], calculate_profit(product))
+
+# Day 12 - Test 7
+
+# Create a function called calculate_department_totals() that:
+# 1. Accepts a list of sales dictionaries.
+# 2. Groups sales amounts by department.
+# 3. Returns a dictionary containing each department's total sales.
+
+sales = [
+    {"department": "IT", "amount": 10000},
+    {"department": "HR", "amount": 8000},
+    {"department": "IT", "amount": 15000},
+    {"department": "Sales", "amount": 12000},
+    {"department": "HR", "amount": 7000}
+]
+
+# Expected output:
+# {
+#     "IT": 25000,
+#     "HR": 15000,
+#     "Sales": 12000
+# }
+
+def calculate_department_totals(sale):
+    departments = {}
+    for sale in sales:
+        dept = sale["department"]
+        if dept not in departments:
+            departments[dept] = 0
+        departments[dept] += sale["amount"]
+    return departments
+
+print(calculate_department_totals(sales))
+
+# Day 12 - Test 8
+
+# Create a function called analyze_products() that:
+# 1. Accepts a list of product dictionaries.
+# 2. Calculates each product's profit.
+# 3. Stores each product's profit in a new dictionary using the product name as the key.
+# 4. Returns the dictionary.
+
+products = [
+    {"name": "Laptop", "revenue": 50000, "cost": 30000},
+    {"name": "Phone", "revenue": 80000, "cost": 50000},
+    {"name": "Tablet", "revenue": 30000, "cost": 10000}
+]
+
+# Expected output:
+# {
+#     "Laptop": 20000,
+#     "Phone": 30000,
+#     "Tablet": 20000
+# }
+
+def analyze_products(product):
+    result = {}
+    for product in products:
+        name = product["name"]
+        profit = product["revenue"] - product["cost"]
+        result[name] = profit
+    return result
+
+print(analyze_products(products))
