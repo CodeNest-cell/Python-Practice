@@ -1,4 +1,4 @@
-# Day 12 - Functions + Filtering + Sorting
+# Day 13 - Functions + Filtering + Sorting
 
 employees = [
     {"name": "John", "department": "IT", "salary": 80000},
@@ -296,6 +296,3 @@ def top_departments(employees):
 
 result = top_departments(employees)
 print(result)
-
-
-
