@@ -408,3 +408,100 @@ def analyze_products(product):
     return result
 
 print(analyze_products(products))
+
+# Day 12 - Test 9
+
+# Create a function called find_high_average_departments() that:
+# 1. Accepts a list of employee dictionaries.
+# 2. Calculates the average salary for each department.
+# 3. Finds departments with an average salary greater than or equal to 70000.
+# 4. Returns a dictionary containing those departments and their average salaries.
+
+employees = [
+    {"name": "John", "department": "IT", "salary": 80000},
+    {"name": "Sarah", "department": "IT", "salary": 70000},
+    {"name": "Mike", "department": "HR", "salary": 50000},
+    {"name": "Emma", "department": "HR", "salary": 60000},
+    {"name": "David", "department": "Sales", "salary": 90000}
+]
+
+# Expected output:
+# {
+#     "IT": 75000,
+#     "Sales": 90000
+# }
+
+def find_high_average_departments(employees):
+    departments = {}
+    for employee in employees:
+        dept = employee["department"]
+        if dept not in departments:
+            departments[dept] = {
+                "salary": 0,
+                "count": 0,
+                "average": 0
+            }
+        departments[dept]["salary"] += employee["salary"]
+        departments[dept]["count"] += 1
+    result = {}
+    for department in departments:
+        average = departments[department]["salary"] / departments[department]["count"]
+        if average >= 70000:
+            result[department] = average
+    return result
+
+print(find_high_average_departments(employees))
+
+# Day 12 - Test 10
+
+# Create a function called analyze_stores() that:
+# 1. Accepts a list of store dictionaries.
+# 2. Calculates each store's profit.
+# 3. Calculates each store's profit margin.
+# 4. Returns a dictionary containing each store's profit and profit margin.
+# 5. Then use sorted() and lambda to print the top 2 stores by profit.
+
+stores = [
+    {"name": "Sydney", "revenue": 80000, "cost": 50000},
+    {"name": "Melbourne", "revenue": 60000, "cost": 30000},
+    {"name": "Canberra", "revenue": 50000, "cost": 20000},
+    {"name": "Brisbane", "revenue": 90000, "cost": 65000}
+]
+
+# result = 
+# {'Sydney': {'profit': 30000, 'profit_margin': 37.5}, 
+# 'Melbourne': {'profit': 30000, 'profit_margin': 50.0}, 
+# 'Canberra': {'profit': 30000, 'profit_margin': 60.0}, 
+# 'Brisbane': {'profit': 25000, 'profit_margin': 27.77777777777778}}
+
+# Expected output:
+# Sydney Profit 30000 Margin 37.5
+# Melbourne Profit 30000 Margin 50.0
+
+def analyze_stores(stores):
+    result = {}
+
+    for store in stores:
+        name = store["name"]
+
+        result[name] = {
+            "profit": store["revenue"] - store["cost"],
+            "profit_margin": (store["revenue"] - store["cost"]) / store["revenue"] * 100
+        }
+
+    return result
+
+result = analyze_stores(stores)
+
+top_2 = sorted(
+    result,
+    key=lambda store: result[store]["profit"],
+    reverse=True
+)[:2]
+
+for store in top_2:
+    print(
+        store,
+        "Profit", result[store]["profit"],
+        "Margin", result[store]["profit_margin"]
+    )
