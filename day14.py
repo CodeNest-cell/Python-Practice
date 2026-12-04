@@ -78,3 +78,84 @@ stores = [
 
 profits = [store["revenue"] - store["cost"] for store in stores if store["revenue"] > 50000]
 print(profits)
+
+# Day 14 - Practice 7
+
+employees = [
+    {"name": "John", "department": "IT", "salary": 80000},
+    {"name": "Sarah", "department": "HR", "salary": 90000},
+    {"name": "Mike", "department": "IT", "salary": 65000},
+    {"name": "Emma", "department": "IT", "salary": 95000},
+    {"name": "David", "department": "Finance", "salary": 75000}
+]
+
+# Create a list of employee names who meet BOTH conditions:
+# 1. Their department is "IT".
+# 2. Their salary is greater than 70,000.
+
+qualified_employees = [employee["name"] for employee in employees if employee["department"] == "IT" and employee["salary"] > 70000]
+print(qualified_employees)
+
+# Day 14 - Practice 8
+
+employees = [
+    {"name": "John", "salary": 60000},
+    {"name": "Sarah", "salary": 85000},
+    {"name": "Mike", "salary": 75000},
+    {"name": "Emma", "salary": 95000}
+]
+
+# Create a list of dictionaries containing each employee's name and annual bonus. 
+# Only include employees whose salary is at least 70,000.
+# Calculate the bonus as 10% of salary.
+# Each dictionary must contain "name" and "bonus".
+
+bonus_data = [
+    {"name": employee["name"], "bonus": employee["salary"] * 0.1}
+    for employee in employees
+    if employee["salary"] >= 70000
+]
+print(bonus_data)
+
+# Day 14 - Practice 9
+
+stores = [
+    {"name": "A", "revenue": 100000, "cost": 80000},
+    {"name": "B", "revenue": 150000, "cost": 90000},
+    {"name": "C", "revenue": 80000, "cost": 60000},
+    {"name": "D", "revenue": 200000, "cost": 140000}
+]
+
+# Create a list of dictionaries containing the names and profit margins of stores. 
+# Only include stores with a profit margin of at least 20%.
+
+profitable_stores = [{"name": store["name"], "profit_margin": (store["revenue"] - store["cost"])/store["revenue"] * 100}
+                     for store in stores
+                     if (store["revenue"] - store["cost"])/store["revenue"] * 100 >= 20]
+print(profitable_stores)
+
+# Day 14 - Practice 10
+
+employees = [
+    {"name": "John", "department": "IT", "salary": 80000},
+    {"name": "Sarah", "department": "HR", "salary": 95000},
+    {"name": "Mike", "department": "IT", "salary": 75000},
+    {"name": "Emma", "department": "Finance", "salary": 110000},
+    {"name": "David", "department": "IT", "salary": 90000},
+    {"name": "Lisa", "department": "HR", "salary": 85000}
+]
+
+# Create a list of dictionaries containing the top 3 employees ranked by salary.
+# Use sorted().
+# Use List Comprehension to create a new list.
+# Each dictionary must contain "name" and "salary".
+
+top_3_employees = [
+    {"name": employee["name"], "salary": employee["salary"]}
+    for employee in sorted(
+        employees,
+        key=lambda x: x["salary"],
+        reverse=True
+    )[:3]
+]
+print(top_3_employees)
