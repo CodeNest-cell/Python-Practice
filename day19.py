@@ -101,3 +101,39 @@ with open("sales2.csv", "r") as file:
         if data["average"] > 5000:
             high_performing[dept] = data.copy()
     print(high_performing)
+
+# Day 19 - Practice 3
+
+# Continue using your departments and high_performing dictionaries.
+# Write Python code to save high_performing into a new CSV file named high_performing.csv.
+# Use csv.DictWriter().
+# Create these columns:
+# - department
+# - total_sales
+# - count
+# - average
+# Write the column headers.
+# Write each department's data as a separate row.
+
+# departments= {'IT': {'total_sales': 20000, 'count': 3, 'average': 6666.67}, 
+#               'HR': {'total_sales': 7000, 'count': 2, 'average': 3500.0}, 
+#               'Finance': {'total_sales': 6000, 'count': 1, 'average': 6000.0}}
+# high_performing= {'IT': {'total_sales': 20000, 'count': 3, 'average': 6666.67}, 
+#                   'Finance': {'total_sales': 6000, 'count': 1, 'average': 6000.0}}
+
+import csv
+rows = []
+for dept, data in high_performing.items():
+    rows.append({
+        "department": dept,
+        "total_sales": data["total_sales"],
+        "count": data["count"],
+        "average": data["average"]
+    })
+with open("high_performing.csv", "w", newline="") as file:
+    writer = csv.DictWriter(
+        file,
+        fieldnames=["department", "total_sales", "count", "average"]
+    )
+    writer.writeheader()
+    writer.writerows(rows)
