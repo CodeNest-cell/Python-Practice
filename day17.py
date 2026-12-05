@@ -194,3 +194,45 @@ with open("expenses.csv", "r") as file:
     for dept in result:
         if result[dept]["expenses"] > result[dept]["budget"]:
             print(dept, result[dept]["expenses"])
+
+# Day 17 - Test 5
+
+# department,status,amount
+# IT,paid,1200
+# HR,unpaid,800
+# IT,unpaid,500
+# HR,paid,700
+# IT,paid,300
+# HR,unpaid,200
+
+# You have a CSV file called invoices.csv.
+# 1. Read the CSV file using csv.DictReader.
+# 2. Calculate the total paid amount for each department.
+# 3. Calculate the total unpaid amount for each department.
+# 4. Count the number of unpaid invoices for each department.
+# 5. Print the results for each department.
+
+# Expected output:
+# IT {'paid': 1500, 'unpaid': 500, 'unpaid_count': 1}
+# HR {'paid': 700, 'unpaid': 1000, 'unpaid_count': 2}
+
+import csv
+with open("invoices.csv", "r") as file:
+    reader = csv.DictReader(file)
+    result = {}
+    for row in reader:
+        dept = row["department"]
+        amount = int(row["amount"])
+        if dept not in result:
+            result[dept] = {
+                "paid": 0,
+                "unpaid": 0,
+                "unpaid_count": 0
+            }
+        if row["status"] == "paid":
+            result[dept]["paid"] += amount
+        if row["status"] == "unpaid":
+            result[dept]["unpaid"] += amount
+            result[dept]["unpaid_count"] += 1
+    for dept in result:
+        print(dept, result[dept])
