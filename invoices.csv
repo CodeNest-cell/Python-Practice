@@ -1,0 +1,7 @@
+department,status,amount
+IT,paid,1200
+HR,unpaid,800
+IT,unpaid,500
+HR,paid,700
+IT,paid,300
+HR,unpaid,200
