@@ -1,0 +1,7 @@
+department,status,amount
+IT,Approved,500
+HR,Rejected,300
+IT,Approved,700
+HR,Approved,400
+Finance,Rejected,600
+IT,Rejected,200

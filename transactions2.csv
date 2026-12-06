@@ -1,0 +1,9 @@
+transaction_id,department,amount,status
+T001,IT,500,Approved
+T002,HR,300,Rejected
+T003,IT,700,Approved
+T004,Finance,900,Approved
+T005,HR,400,Approved
+T006,Finance,600,Rejected
+T007,IT,200,Rejected
+T008,HR,500,Approved
