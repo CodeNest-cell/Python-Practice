@@ -1,0 +1,27 @@
+[
+    {
+        "department": "IT",
+        "amount": 800,
+        "type": "software"
+    },
+    {
+        "department": "HR",
+        "amount": 400,
+        "type": "training"
+    },
+    {
+        "department": "IT",
+        "amount": 300,
+        "type": "equipment"
+    },
+    {
+        "department": "Sales",
+        "amount": 600,
+        "type": "travel"
+    },
+    {
+        "department": "HR",
+        "amount": 200,
+        "type": "supplies"
+    }
+]

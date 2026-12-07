@@ -383,7 +383,6 @@ with open("expensive_products.csv", "w", newline="") as file:
 # Laptop,Electronics,1200
 # Phone,Electronics,900
 
-
 # Day 35 - Test Question 5
 
 import csv

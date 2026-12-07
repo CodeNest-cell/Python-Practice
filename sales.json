@@ -1,0 +1,18 @@
+[
+    {
+        "department": "IT",
+        "amount": 5000
+    },
+    {
+        "department": "HR",
+        "amount": 3000
+    },
+    {
+        "department": "IT",
+        "amount": 4000
+    },
+    {
+        "department": "Sales",
+        "amount": 6000
+    }
+]
