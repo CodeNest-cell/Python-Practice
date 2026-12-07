@@ -1,0 +1,8 @@
+invoice_id,department,amount,days_overdue,status
+1,IT,500,10,paid
+2,HR,300,25,unpaid
+3,IT,700,5,unpaid
+4,Sales,400,0,paid
+5,HR,600,15,paid
+6,Sales,800,30,unpaid
+7,IT,200,20,paid

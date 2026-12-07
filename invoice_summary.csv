@@ -1,3 +1,4 @@
-department,paid_total,unpaid_total,unpaid_count
-IT,4000,3500,2
-HR,3000,1000,1
+department,total_amount,unpaid_amount,unpaid_count,average_days_overdue
+IT,1400,700,1,11.666666666666666
+HR,900,300,1,20.0
+Sales,1200,800,1,15.0

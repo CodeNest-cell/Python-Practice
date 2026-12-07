@@ -1,0 +1,8 @@
+order_id,department,amount,status
+1,IT,250,paid
+2,HR,180,unpaid
+3,IT,320,paid
+4,Sales,150,paid
+5,HR,400,unpaid
+6,Sales,270,paid
+7,IT,200,unpaid

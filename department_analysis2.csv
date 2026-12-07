@@ -1,0 +1,4 @@
+department,total_amount,paid_amount,unpaid_amount,order_count
+IT,770,570,200,3
+HR,580,0,580,2
+Sales,420,420,0,2

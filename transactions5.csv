@@ -1,0 +1,8 @@
+transaction_id,category,amount,status
+1,Food,120,completed
+2,Transport,50,pending
+3,Food,80,completed
+4,Shopping,200,completed
+5,Transport,30,completed
+6,Food,60,pending
+7,Shopping,100,pending
