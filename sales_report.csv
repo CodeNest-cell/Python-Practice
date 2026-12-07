@@ -1,4 +1,5 @@
-product,revenue
-Laptop,5000
-Phone,3000
-Tablet,2000
+product,quantity,price,total
+Laptop,3,1200,3600
+Keyboard,5,75,375
+Monitor,2,300,600
+Tablet,4,500,2000
